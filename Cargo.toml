@@ -1,0 +1,3 @@
+[workspace]
+members = ["./backends/backend_rust", "backends/backend_rust"]
+resolver = "3"
