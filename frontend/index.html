@@ -13,10 +13,11 @@
         <h1>Example Survey</h1>
         <form action="/submit" method="post">
             <fieldset>
+                <input type="text" name="username" placeholder="Name" aria-label="Text" required aria-required="true">
                 <p class="question">
                     The answer to 2+2 is:
                 </p>
-                <label><input type="radio" name="q1" value="4"> 4</label>
+                <label><input type="radio" name="q1" value="4" required aria-required="true"> 4</label>
                 <label><input type="radio" name="q1" value="5"> 5</label>
                 <label><input type="radio" name="q1" value="6"> 6</label>
                 <label><input type="radio" name="q1" value="7"> 7</label>
