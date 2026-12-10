@@ -2,10 +2,12 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 use actix_files::Files;
+use actix_web::web::Redirect;
 use actix_web::{
     App, HttpServer, Result, post,
     web::{self, Form},
 };
+use actix_web::{Responder, get};
 use serde::Deserialize;
 
 #[derive(Default, Debug)]
@@ -20,21 +22,18 @@ struct TestSubmission {
 }
 
 #[post("/submit")]
-async fn submit(form: Option<Form<TestSubmission>>, app: web::Data<AppState>) -> Result<String> {
+async fn submit(form: Option<Form<TestSubmission>>, app: web::Data<AppState>) -> impl Responder {
     match form {
         Some(form_data) => {
             // update global struct with user submission
             let mut submissions = app.submissions.lock().unwrap();
             println!("Received form data: {:#?}", form_data);
-            println!("The current app state is: {:#?}", app);
-
             submissions.push(form_data.into_inner());
 
-            // the submission we just pushed
-            let sub = submissions.last().unwrap();
-            Ok(format!("Name: {}\nAnswer: {}", sub.username, sub.q1))
+            // redirect to results.html
+            Redirect::to("/results.html").see_other()
         }
-        None => Ok("No form data, or structure doesn't match Rust struct".to_string()),
+        None => Redirect::to("/"), //todo: add explanation to user that form data was not valid, redirecting back to survey
     }
 }
 
