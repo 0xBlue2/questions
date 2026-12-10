@@ -6,12 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Questions</title>
     <link rel="stylesheet" href="css/pico.lime.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <main class="container">
-        <h1>Example Survey</h1>
-        <h2><a href="/results.html">Results</a></h2>
+        <nav>
+            <h2><a href="/"><b>Survey</b></a></h2>
+            <h2><a href="/results.html">Results</a></h2>
+        </nav>
+
+        <header>
+            <h1>Survey</h1>
+        </header>
         <form action="/submit" method="post">
             <fieldset>
                 <input type="text" name="username" placeholder="Name" aria-label="Text" required aria-required="true">

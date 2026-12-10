@@ -2,23 +2,29 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 use actix_files::Files;
-use actix_web::web::Redirect;
+use actix_web::web::{Json, JsonBody, Redirect};
 use actix_web::{
     App, HttpServer, Result, post,
     web::{self, Form},
 };
-use actix_web::{Responder, get};
-use serde::Deserialize;
+use actix_web::{HttpResponse, Responder, get};
+use serde::{Deserialize, Serialize};
 
-#[derive(Default, Debug)]
+#[derive(Default, Debug, Serialize)]
 struct AppState {
     submissions: Mutex<Vec<TestSubmission>>,
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize, Debug, Serialize, Clone)]
 struct TestSubmission {
     username: String,
     q1: u8,
+}
+
+#[get("/api/results")]
+async fn results(app: web::Data<AppState>) -> impl Responder {
+    let vec_submissions = app.submissions.lock().unwrap().clone();
+    Json(vec_submissions)
 }
 
 #[post("/submit")]
@@ -68,6 +74,7 @@ async fn main() -> std::io::Result<()> {
         App::new()
             .app_data(app_state.clone())
             .service(submit)
+            .service(results)
             .service(
                 //serve files in "frontend/" directory at the root("/")
                 Files::new("/", frontend_as_str.clone()).index_file("index.html"),

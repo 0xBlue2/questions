@@ -6,14 +6,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Questions</title>
     <link rel="stylesheet" href="css/pico.lime.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="/js/utils.js"></script>
 </head>
 
 <body>
-    <main class="container">
-        <h1>Survey Results</h1>
-        <h2><a href="/">Survey</a></h2>
-
-
+    <main class="container" x-data="{results: []}" x-init="results = await getResultsJson()">
+        <nav>
+            <h2><a href="/">Survey</a></h2>
+            <h2><a href="/results.html"><b>Results</b></a></h2>
+        </nav>
+        <header>
+            <h1>Survey Results</h1>
+        </header>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Question 1 Answer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template x-for="submission in results">
+                    <tr>
+                        <td x-text="submission.username"></td>
+                        <td x-text="submission.q1"></td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
     </main>
 </body>
 

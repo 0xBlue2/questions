@@ -16,3 +16,6 @@ Where should we direct the user after test submission? Two major options:
     - possibly same or fewer additions to backend endpoint
         - since we know the user just submitted the form (and doesn't have any data on their results yet), we could just bundle everything into one big JSON object
     - no redirect
+
+## AI usage
+- generating JS typedefs
