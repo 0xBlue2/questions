@@ -1,10 +1,18 @@
 # questions
 a repository to learn more about what makes good tests
 
+## Screenshots
+
+### Survey Page
+![Survey Page](docs/images/survey_page.png)
+
+### Results Page
+![Results Page](docs/images/results_page.png)
+
 
 ## Design decisions
 Where should we direct the user after test submission? Two major options:
-1. redirect to results page, which only exists to make API requests to the backend about a specific test submission
+1. (chosen option) - redirect to results page, which only exists to make API requests to the backend about a specific test submission
     - needs:
     - a new page with fetch calls
     - added endpoints to the backend
