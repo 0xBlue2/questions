@@ -22,15 +22,22 @@ Where should we direct the user after test submission? Two major options:
 - rewriting readme todos
 
 ## Todos:
-- add way to display number of correct answers
-- calculate test statistics on the backend, send to frontend
-    - calculate mean test score except a question, item discrimination, item difficulty, question mean
-    - [Item analysis methodology (UW)](https://www.washington.edu/assessment/scanning-scoring/scoring/reports/item-analysis/)
-- add AI test-taker
-    - come up with typescript harness loop
-    - use decision model with `choice`, ask it to select the best answer, pass possible answers as choices
-        - [Typesafe AI `choice` primitive docs](https://docs.typesafe.ai/primitives/choice)
-    - add answer selection tools that call playwright tests
-        - get the choice from model (Jev) as text
-            - possibly log confidence level?
-        - call playwright function to select html input element with matching innertext
+- **Results Display**
+  - Add a summary to show the number of correct answers per user/submission.
+
+- **Backend Statistics**
+  - Calculate and send quiz statistics to the frontend:
+    - Mean score (excluding individual questions)
+    - Question discrimination (Pearson correlation, estimates how well this question "fits"/measures the same thing as the rest of the question)
+    - Item difficulty (for this simple test, it's the percentage of test-takers who got the question right)
+    - Question mean (average score per question - correct answer = 1, incorrect answer = 0)
+    - Reference: [Item Analysis Methodology (UW)](https://www.washington.edu/assessment/scanning-scoring/scoring/reports/item-analysis/)
+
+- **AI Test-Taker**
+  - Design a TypeScript harness to simulate test-taking.
+  - Integrate a decision model (e.g., Typesafe AI's [`choice` primitive](https://docs.typesafe.ai/primitives/choice)):
+    - Pass question text and options as `choices` to the model.
+    - Log confidence scores (if available).
+  - Use Playwright to automate UI interactions:
+    - Map model output (e.g., "Paris") to the corresponding `<input>` element and select it.
+    - *Requires*: Playwright installed, API access to Typesafe AI.
