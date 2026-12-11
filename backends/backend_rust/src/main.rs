@@ -1,47 +1,14 @@
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
 
 use actix_files::Files;
-use actix_web::web::{Json, JsonBody, Redirect};
-use actix_web::{
-    App, HttpServer, Result, post,
-    web::{self, Form},
-};
-use actix_web::{HttpResponse, Responder, get};
-use serde::{Deserialize, Serialize};
+use actix_web::web;
+use actix_web::{App, HttpServer};
 
-#[derive(Default, Debug, Serialize)]
-struct AppState {
-    submissions: Mutex<Vec<TestSubmission>>,
-}
+mod models;
+mod routes;
 
-#[derive(Deserialize, Debug, Serialize, Clone)]
-struct TestSubmission {
-    username: String,
-    q1: u8,
-}
-
-#[get("/api/results")]
-async fn results(app: web::Data<AppState>) -> impl Responder {
-    let vec_submissions = app.submissions.lock().unwrap().clone();
-    Json(vec_submissions)
-}
-
-#[post("/submit")]
-async fn submit(form: Option<Form<TestSubmission>>, app: web::Data<AppState>) -> impl Responder {
-    match form {
-        Some(form_data) => {
-            // update global struct with user submission
-            let mut submissions = app.submissions.lock().unwrap();
-            println!("Received form data: {:#?}", form_data);
-            submissions.push(form_data.into_inner());
-
-            // redirect to results.html
-            Redirect::to("/results.html").see_other()
-        }
-        None => Redirect::to("/"), //todo: add explanation to user that form data was not valid, redirecting back to survey
-    }
-}
+use models::AppState;
+use routes::{results, submit};
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
